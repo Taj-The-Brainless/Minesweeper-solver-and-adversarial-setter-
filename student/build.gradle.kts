@@ -4,8 +4,14 @@
 
 plugins {
     id("buildlogic.kotlin-library-conventions")
+    
 }
 
 dependencies {
     api(project(":common"))
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")
+}
+
+tasks.test {
+    useJUnitPlatform()
 }

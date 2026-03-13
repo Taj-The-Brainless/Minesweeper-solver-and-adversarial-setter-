@@ -3,6 +3,8 @@ package cub.sdt.cads
 import cub.sdt.cads.common.*
 import cub.sdt.cads.student.FixedSetter
 import cub.sdt.cads.student.SequentialSolver
+import cub.sdt.cads.student.SmartSolver
+import cub.sdt.cads.student.DynamicSetter
 import java.util.Random
 
 fun main() {
@@ -13,8 +15,8 @@ fun main() {
     val timeoutMillis = 100L
     val config = GameConfig(width, height, bombCount, timeoutMillis)
 
-    val setter = FixedSetter.random(config)
-    val solver = SequentialSolver(config)
+    val setter = DynamicSetter(config)
+    val solver = SmartSolver(config)
 
     val verbose = false
     val judge = Judge(config, setter, solver, verbose)
